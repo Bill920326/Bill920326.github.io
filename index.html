@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>科技感自我介绍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(59,130,246,0.25), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(139,92,246,0.25), transparent 30%),
+        linear-gradient(135deg, #0f172a, #111827 40%, #1e293b);
+      color: #e5f0ff;
+      overflow-x: hidden;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at center, black 45%, transparent 90%);
+      pointer-events: none;
+    }
+
+    .glow {
+      position: fixed;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.28;
+      animation: float 8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .glow.one {
+      background: #3b82f6;
+      top: 8%;
+      left: 8%;
+    }
+
+    .glow.two {
+      background: #8b5cf6;
+      right: 8%;
+      bottom: 10%;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0) translateX(0) scale(1); }
+      to { transform: translateY(30px) translateX(20px) scale(1.1); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    .hero {
+      padding: 36px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.28);
+      animation: fadeUp 0.9s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(96,165,250,0.5);
+      background: rgba(59,130,246,0.12);
+      color: #93c5fd;
+      font-size: 13px;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: 46px;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, #60a5fa, #a78bfa, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 17px;
+      max-width: 760px;
+    }
+
+    .hero-actions {
+      margin-top: 24px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      text-decoration: none;
+      color: white;
+      background: rgba(255,255,255,0.06);
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.12);
+      box-shadow: 0 10px 20px rgba(59,130,246,0.18);
+    }
+
+    .btn.primary {
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      border: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      margin-top: 22px;
+    }
+
+    .card {
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: fadeUp 1s ease;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 14px;
+      color: #f8fafc;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(96,165,250,0.12);
+      border: 1px solid rgba(96,165,250,0.25);
+      color: #bfdbfe;
+      font-size: 14px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(15,23,42,0.45);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .timeline-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #e0e7ff;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.18), rgba(124,58,237,0.16));
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat .num {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .stat .label {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #94a3b8;
+      margin-top: 26px;
+      font-size: 14px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      .hero {
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <div class="container">
+    <section class="hero">
+      <div class="badge">PERSONAL PROFILE</div>
+      <h1>你好，我是 <span>XXX</span></h1>
+      <p>
+        我是一名注重执行、沟通与结果交付的从业者。擅长在复杂信息中快速抓重点，
+        推动协作、解决问题，并把想法真正落地。希望持续成长，做成有价值、有影响力的事情。
+      </p>
+      <div class="hero-actions">
+        <a href="#about" class="btn primary">了解我</a>
+        <a href="#skills" class="btn">我的能力</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card" id="about">
+        <h2>关于我</h2>
+        <p>
+          我喜欢把复杂问题拆解清楚，再用高效、务实的方式推进执行。工作中，我注重目标感、
+          节奏感和协作体验，也愿意主动补位，推动事情往前走。
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <div class="num">100%</div>
+            <div class="label">责任投入</div>
+          </div>
+          <div class="stat">
+            <div class="num">24h</div>
+            <div class="label">快速响应意识</div>
+          </div>
+          <div class="stat">
+            <div class="num">Top</div>
+            <div class="label">结果导向</div>
+          </div>
+          <div class="stat">
+            <div class="num">∞</div>
+            <div class="label">持续学习</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>个人标签</h2>
+        <div class="tags">
+          <span class="tag">沟通协调</span>
+          <span class="tag">执行推进</span>
+          <span class="tag">问题解决</span>
+          <span class="tag">学习能力</span>
+          <span class="tag">团队合作</span>
+          <span class="tag">结果导向</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card" id="skills">
+        <h2>我的能力</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <strong>信息整合</strong>
+            能快速理解背景、提炼重点，并形成清晰表达。
+          </div>
+          <div class="timeline-item">
+            <strong>协作推进</strong>
+            擅长对齐目标、协调资源、推动事项持续向前。
+          </div>
+          <div class="timeline-item">
+            <strong>执行落地</strong>
+            不只停留在想法层面，更关注最终交付和实际效果。
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>我期待的价值</h2>
+        <p>
+          希望自己能在团队中成为一个可靠、稳定、值得信赖的伙伴，
+          不仅完成任务，更能帮助团队提高效率、减少损耗、创造增量价值。
+        </p>
+      </div>
+    </section>
+
+    <div class="footer">
+      Thanks for visiting · 这是我的科技感自我介绍页
+    </div>
+  </div>
+</body>
+</html>
